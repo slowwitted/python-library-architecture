@@ -1,0 +1,7 @@
+{
+  "backend": "stdlib",
+  "available_backends": ["stdlib", "flask", "django"],
+  "host": "127.0.0.1",
+  "port": 8000,
+  "default_storage": "memory"
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سیستم جامع مدیریت کتابخانه (نسخه وب)</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📚 سیستم جامع مدیریت کتابخانه (نسخه وب خالص)</div>
+    <div class="controls">
+      <select id="fontSelect" style="width:auto" title="انتخاب فونت">
+        <option value="IRANSans" selected>IRANSans</option>
+        <option value="Tahoma">Tahoma</option>
+        <option value="Vazirmatn">Vazirmatn</option>
+        <option value="B Nazanin">B Nazanin</option>
+        <option value="Segoe UI">Segoe UI</option>
+        <option value="Arial">Arial</option>
+      </select>
+      <label style="margin:0;display:flex;align-items:center;gap:4px">
+        سایز:
+        <input id="fontSizeRange" type="range" min="11" max="20" value="14" style="width:85px" />
+      </label>
+      <button id="saveFontDefaultBtn" class="secondary" type="button">ذخیره پیش‌فرض</button>
+      <button id="darkModeBtn" class="secondary" type="button">🌙 حالت شب</button>
+      <span id="userBadge" class="badge hidden"></span>
+      <button id="changePassBtn" class="secondary hidden" type="button">تغییر رمز</button>
+      <button id="logoutBtn" class="danger hidden" type="button">خروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- صفحه ورود و انتخاب مخزن ذخیره‌سازی -->
+    <section id="loginSection" class="card login-box">
+      <h2>ورود به کتابخانه و انتخاب نوع ذخیره‌سازی</h2>
+      <div class="radio-group" style="margin-bottom:12px">
+        <label style="margin:0">موتور ذخیره‌سازی داده:</label>
+        <label class="radio-item"><input type="radio" name="storageMode" value="memory" checked /> بک‌اند پایتون: حافظه موقت RAM (پیش‌فرض، کاربران هاردکدشده)</label>
+        <label class="radio-item"><input type="radio" name="storageMode" value="json" /> بک‌اند پایتون: فایل JSON (کاربران هاردکدشده)</label>
+        <label class="radio-item"><input type="radio" name="storageMode" value="sqlite" /> بک‌اند پایتون: SQLite (کاربر پیش‌فرض + تغییر رمز)</label>
+        <label class="radio-item"><input type="radio" name="storageMode" value="localstorage" /> مرورگر: LocalStorage (مستقل سمت کلاینت)</label>
+        <label class="radio-item"><input type="radio" name="storageMode" value="indexeddb" /> مرورگر: IndexedDB (پایگاه داده مرورگر)</label>
+      </div>
+
+      <label for="loginUsername">نام کاربری:</label>
+      <input id="loginUsername" type="text" value="manager" placeholder="manager / librarian / finance / member" />
+
+      <label for="loginPassword">رمز عبور (پیش‌فرض: 123):</label>
+      <input id="loginPassword" type="password" value="123" />
+
+      <div class="row" style="margin-top:12px">
+        <button id="loginBtn" type="button" style="flex:1">ورود به سیستم</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="secondary" type="button" onclick="quickFill('manager')">مدیر</button>
+        <button class="secondary" type="button" onclick="quickFill('librarian')">متصدی</button>
+        <button class="secondary" type="button" onclick="quickFill('finance')">امور مالی</button>
+        <button class="secondary" type="button" onclick="quickFill('member')">عضو</button>
+      </div>
+    </section>
+
+    <!-- پنل اصلی پس از ورود: سایدبار عمودی در سمت راست + محتوا در سمت چپ -->
+    <section id="appSection" class="app-layout hidden">
+      <aside class="sidebar card">
+        <div class="sidebar-title">منوی امکانات</div>
+        <nav id="mainTabs" class="tabs sidebar-tabs"></nav>
+      </aside>
+      <div id="tabContent" class="main-content"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="client_storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
